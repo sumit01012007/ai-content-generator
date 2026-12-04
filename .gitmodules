@@ -1,0 +1,3 @@
+[submodule "ai-content-generator"]
+    path = ai-content-generator
+    url = https://github.com/sumit01012007/ai-content-generator.git
