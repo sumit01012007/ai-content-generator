@@ -1,0 +1,398 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+
+  --border: #e2e8f0;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0a0a0f;
+  --foreground: #ffffff;
+
+  --card: #111827;
+  --card-foreground: #ffffff;
+
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1f2937;
+  --secondary-foreground: #ffffff;
+
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   BASE
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Inter, sans-serif;
+}
+
+/* =========================
+   DARK AI BACKGROUND
+========================= */
+
+.dark body {
+  background:
+    radial-gradient(circle at top left,
+      rgba(139, 92, 246, 0.15),
+      transparent 25%),
+    radial-gradient(circle at top right,
+      rgba(59, 130, 246, 0.15),
+      transparent 25%),
+    radial-gradient(circle at bottom left,
+      rgba(236, 72, 153, 0.12),
+      transparent 20%),
+    #0a0a0f;
+}
+
+/* =========================
+   SELECTION
+========================= */
+
+::selection {
+  background: #6366f1;
+  color: white;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #8b5cf6,
+    #3b82f6
+  );
+  border-radius: 999px;
+}
+
+/* =========================
+   CUSTOM UTILITIES
+========================= */
+
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+.dark .glass {
+  background: rgba(17, 24, 39, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #3b82f6,
+    #ec4899
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   TOAST UI EDITOR
+========================= */
+
+.toastui-editor-defaultUI {
+  border: none !important;
+}
+
+.toastui-editor-mode-switch {
+  display: none !important;
+}
+
+/* Light Theme */
+
+.toastui-editor-defaultUI,
+.toastui-editor-md-container,
+.toastui-editor-ww-container {
+  background: #ffffff !important;
+}
+
+.toastui-editor-toolbar {
+  background: #f8fafc !important;
+}
+
+.toastui-editor-contents,
+.ProseMirror,
+.ProseMirror p {
+  color: #0f172a !important;
+}
+
+/* Dark Theme */
+
+.dark .toastui-editor-defaultUI,
+.dark .toastui-editor-md-container,
+.dark .toastui-editor-ww-container {
+  background: #111827 !important;
+}
+
+.dark .toastui-editor-toolbar {
+  background: #0f172a !important;
+}
+
+.dark .toastui-editor-contents,
+.dark .toastui-editor-contents p,
+.dark .ProseMirror,
+.dark .ProseMirror p {
+  color: #ffffff !important;
+}
+
+.dark .ProseMirror {
+  background: #111827 !important;
+  caret-color: #ffffff !important;
+}
+
+.ProseMirror p.is-empty::before {
+  color: #94a3b8 !important;
+}
+body {
+  background:
+    radial-gradient(circle at top left,
+      rgba(139,92,246,.15),
+      transparent 25%),
+    radial-gradient(circle at top right,
+      rgba(59,130,246,.15),
+      transparent 25%),
+    #0a0a0f;
+
+  color: white;
+}
+body {
+  background:
+    radial-gradient(circle at top left,
+      rgba(139,92,246,.15),
+      transparent 25%),
+    radial-gradient(circle at top right,
+      rgba(59,130,246,.15),
+      transparent 25%),
+    radial-gradient(circle at bottom left,
+      rgba(236,72,153,.10),
+      transparent 20%),
+    #0a0a0f;
+
+  color: white;
+}
+.toastui-editor-defaultUI {
+  background: #111827 !important;
+  border: none !important;
+}
+
+.toastui-editor-toolbar {
+  background: #0f172a !important;
+  border-bottom: 1px solid rgba(255,255,255,.08) !important;
+}
+
+.toastui-editor-md-container,
+.toastui-editor-ww-container {
+  background: #111827 !important;
+}
+
+.toastui-editor-contents {
+  color: #ffffff !important;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.toastui-editor-mode-switch {
+  display: none !important;
+}
+
+.toastui-editor-toolbar-icons {
+  filter: invert(1);
+}
+/* Search & Input Visibility */
+
+input,
+textarea {
+  color: #0f172a;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dark input,
+.dark textarea {
+  color: #ffffff;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: white !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+/* Dark form controls */
+
+input,
+textarea {
+  color: #ffffff !important;
+  caret-color: #8b5cf6;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b !important;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}
+/* =========================
+   TOAST UI FIX
+========================= */
+
+.toastui-editor-contents,
+.toastui-editor-contents p,
+.toastui-editor-contents span,
+.toastui-editor-contents div,
+.ProseMirror,
+.ProseMirror p,
+.ProseMirror div {
+  color: #ffffff !important;
+}
+
+.toastui-editor-contents {
+  font-size: 16px !important;
+  line-height: 1.8 !important;
+}
+
+.ProseMirror {
+  background: #111827 !important;
+  color: #ffffff !important;
+  caret-color: #8b5cf6 !important;
+}
+
+.ProseMirror * {
+  color: #ffffff !important;
+}
+
+.toastui-editor-ww-container {
+  background: #111827 !important;
+}
+
+.toastui-editor-md-container {
+  background: #111827 !important;
+}
+
+.toastui-editor-md-container textarea {
+  color: #ffffff !important;
+  background: #111827 !important;
+  caret-color: #8b5cf6 !important;
+}
+.ProseMirror * {
+  color: white !important;
+}
+/* Search inputs */
+input[type="text"] {
+  color: #000 !important;
+  caret-color: #7c3aed;
+}
+
+input[type="text"]::placeholder {
+  color: #64748b !important;
+}
+/* Toast UI Editor */
+
+.toastui-editor-defaultUI {
+  background: #ffffff !important;
+}
+
+.toastui-editor-main {
+  background: #ffffff !important;
+}
+
+.toastui-editor-contents {
+  color: #111827 !important;
+  font-size: 16px !important;
+  line-height: 1.8;
+}
+
+.toastui-editor-contents pre {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.toastui-editor-contents code {
+  color: #f97316 !important;
+}
+
+.toastui-editor-md-container,
+.toastui-editor-ww-container {
+  background: white !important;
+  color: black !important;
+}
+.toastui-editor-contents pre {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.toastui-editor-contents code {
+  color: #ffffff !important;
+}
+
+.toastui-editor-contents pre code {
+  color: #ffffff !important;
+}
