@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
   return (
@@ -12,6 +13,7 @@ export default function Header() {
         <div className="ml-auto inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-2 text-xs font-medium text-violet-200">
           <Sparkles className="h-4 w-4" /> Create with AI
         </div>
+        <ThemeToggle />
       </div>
     </header>
   );

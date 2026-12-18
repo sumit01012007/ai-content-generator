@@ -4,395 +4,92 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* =========================
-   ROOT VARIABLES
-========================= */
-
 :root {
+  color-scheme: dark;
+  --background: #0a0a0f;
+  --foreground: #f8fafc;
+}
+
+html.light {
+  color-scheme: light;
   --background: #f8fafc;
   --foreground: #0f172a;
-
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-
-  --primary: #7c3aed;
-  --primary-foreground: #ffffff;
-
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-
-  --border: #e2e8f0;
-  --radius: 0.75rem;
 }
 
-.dark {
-  --background: #0a0a0f;
-  --foreground: #ffffff;
-
-  --card: #111827;
-  --card-foreground: #ffffff;
-
-  --primary: #8b5cf6;
-  --primary-foreground: #ffffff;
-
-  --secondary: #1f2937;
-  --secondary-foreground: #ffffff;
-
-  --border: rgba(255, 255, 255, 0.08);
-}
-
-/* =========================
-   BASE
-========================= */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { min-height: 100%; scroll-behavior: smooth; }
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  background: var(--background);
+  background: radial-gradient(circle at top left, rgba(139,92,246,.12), transparent 25%), var(--background);
   color: var(--foreground);
   font-family: Inter, sans-serif;
 }
-
-/* =========================
-   DARK AI BACKGROUND
-========================= */
-
 .dark body {
   background:
-    radial-gradient(circle at top left,
-      rgba(139, 92, 246, 0.15),
-      transparent 25%),
-    radial-gradient(circle at top right,
-      rgba(59, 130, 246, 0.15),
-      transparent 25%),
-    radial-gradient(circle at bottom left,
-      rgba(236, 72, 153, 0.12),
-      transparent 20%),
-    #0a0a0f;
+    radial-gradient(circle at top left, rgba(139,92,246,.15), transparent 25%),
+    radial-gradient(circle at top right, rgba(59,130,246,.15), transparent 25%),
+    radial-gradient(circle at bottom left, rgba(236,72,153,.10), transparent 20%), #0a0a0f;
 }
+::selection { background: #6366f1; color: white; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #8b5cf6, #3b82f6); border-radius: 999px; }
 
-/* =========================
-   SELECTION
-========================= */
-
-::selection {
-  background: #6366f1;
-  color: white;
-}
-
-/* =========================
-   SCROLLBAR
-========================= */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    180deg,
-    #8b5cf6,
-    #3b82f6
-  );
-  border-radius: 999px;
-}
-
-/* =========================
-   CUSTOM UTILITIES
-========================= */
-
-.glass {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-}
-
-.dark .glass {
-  background: rgba(17, 24, 39, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.card-hover {
-  transition: all 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-}
-
+.glass { background: rgba(255,255,255,.8); backdrop-filter: blur(12px); }
+.dark .glass { background: rgba(17,24,39,.8); border: 1px solid rgba(255,255,255,.08); }
+.card-hover { transition: all .3s ease; }
+.card-hover:hover { transform: translateY(-4px); }
 .gradient-text {
-  background: linear-gradient(
-    135deg,
-    #8b5cf6,
-    #3b82f6,
-    #ec4899
-  );
-
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6, #ec4899);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* =========================
-   TOAST UI EDITOR
-========================= */
+/* Light theme overrides for existing dark utility classes used throughout the dashboard. */
+.light [class~="text-white"] { color: #0f172a !important; }
+.light [class~="text-slate-200"], .light [class~="text-slate-300"] { color: #334155 !important; }
+.light [class~="text-slate-400"], .light [class~="text-slate-500"] { color: #475569 !important; }
+.light [class~="text-violet-200"], .light [class~="text-violet-300"] { color: #6d28d9 !important; }
+.light [class~="text-emerald-200"], .light [class~="text-emerald-300"] { color: #047857 !important; }
+.light [class~="text-amber-300"] { color: #b45309 !important; }
+.light [class~="border-white/10"], .light [class~="border-white/15"] { border-color: #cbd5e1 !important; }
+.light [class~="bg-white/5"] { background-color: rgba(255,255,255,.82) !important; }
+.light [class~="bg-black/20"], .light [class~="bg-black/30"], .light [class~="bg-black/40"], .light [class~="bg-black/50"] { background-color: rgba(226,232,240,.85) !important; }
+.light [class*="bg-[#0a0a0f]"] { background-color: rgba(248,250,252,.96) !important; }
+.light [class*="bg-[#111827]"] { background-color: #fff !important; }
+.light [class~="hover:bg-white/10"]:hover { background-color: #e2e8f0 !important; }
+.light [class~="hover:text-white"]:hover { color: #0f172a !important; }
 
-.toastui-editor-defaultUI {
-  border: none !important;
-}
-
-.toastui-editor-mode-switch {
-  display: none !important;
-}
-
-/* Light Theme */
-
-.toastui-editor-defaultUI,
-.toastui-editor-md-container,
-.toastui-editor-ww-container {
-  background: #ffffff !important;
-}
-
-.toastui-editor-toolbar {
-  background: #f8fafc !important;
-}
-
-.toastui-editor-contents,
-.ProseMirror,
-.ProseMirror p {
-  color: #0f172a !important;
-}
-
-/* Dark Theme */
-
-.dark .toastui-editor-defaultUI,
-.dark .toastui-editor-md-container,
-.dark .toastui-editor-ww-container {
-  background: #111827 !important;
-}
-
-.dark .toastui-editor-toolbar {
-  background: #0f172a !important;
-}
-
-.dark .toastui-editor-contents,
-.dark .toastui-editor-contents p,
-.dark .ProseMirror,
-.dark .ProseMirror p {
-  color: #ffffff !important;
-}
-
-.dark .ProseMirror {
-  background: #111827 !important;
-  caret-color: #ffffff !important;
-}
-
-.ProseMirror p.is-empty::before {
-  color: #94a3b8 !important;
-}
-body {
-  background:
-    radial-gradient(circle at top left,
-      rgba(139,92,246,.15),
-      transparent 25%),
-    radial-gradient(circle at top right,
-      rgba(59,130,246,.15),
-      transparent 25%),
-    #0a0a0f;
-
-  color: white;
-}
-body {
-  background:
-    radial-gradient(circle at top left,
-      rgba(139,92,246,.15),
-      transparent 25%),
-    radial-gradient(circle at top right,
-      rgba(59,130,246,.15),
-      transparent 25%),
-    radial-gradient(circle at bottom left,
-      rgba(236,72,153,.10),
-      transparent 20%),
-    #0a0a0f;
-
-  color: white;
-}
-.toastui-editor-defaultUI {
-  background: #111827 !important;
-  border: none !important;
-}
-
-.toastui-editor-toolbar {
-  background: #0f172a !important;
-  border-bottom: 1px solid rgba(255,255,255,.08) !important;
-}
-
-.toastui-editor-md-container,
-.toastui-editor-ww-container {
-  background: #111827 !important;
-}
-
-.toastui-editor-contents {
-  color: #ffffff !important;
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.toastui-editor-mode-switch {
-  display: none !important;
-}
-
-.toastui-editor-toolbar-icons {
-  filter: invert(1);
-}
-/* Search & Input Visibility */
-
-input,
-textarea {
-  color: #0f172a;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #94a3b8;
-}
-
-.dark input,
-.dark textarea {
-  color: #ffffff;
-}
-
-.dark input::placeholder,
-.dark textarea::placeholder {
-  color: #64748b;
-}
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: white !important;
+input, textarea, select { color: #0f172a; }
+input::placeholder, textarea::placeholder { color: #64748b; opacity: 1; }
+.dark input, .dark textarea, .dark select { color: #f8fafc; }
+.dark input::placeholder, .dark textarea::placeholder { color: #94a3b8; }
+input:focus, textarea:focus, select:focus { outline: none; }
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0f172a;
   transition: background-color 9999s ease-in-out 0s;
 }
-/* Dark form controls */
+.dark input:-webkit-autofill, .dark input:-webkit-autofill:hover, .dark input:-webkit-autofill:focus { -webkit-text-fill-color: #f8fafc; }
 
-input,
-textarea {
-  color: #ffffff !important;
-  caret-color: #8b5cf6;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #64748b !important;
-}
-
-input:focus,
-textarea:focus {
-  outline: none;
-}
-/* =========================
-   TOAST UI FIX
-========================= */
-
-.toastui-editor-contents,
-.toastui-editor-contents p,
-.toastui-editor-contents span,
-.toastui-editor-contents div,
-.ProseMirror,
-.ProseMirror p,
-.ProseMirror div {
-  color: #ffffff !important;
-}
-
-.toastui-editor-contents {
-  font-size: 16px !important;
-  line-height: 1.8 !important;
-}
-
-.ProseMirror {
-  background: #111827 !important;
-  color: #ffffff !important;
-  caret-color: #8b5cf6 !important;
-}
-
-.ProseMirror * {
-  color: #ffffff !important;
-}
-
-.toastui-editor-ww-container {
-  background: #111827 !important;
-}
-
-.toastui-editor-md-container {
-  background: #111827 !important;
-}
-
-.toastui-editor-md-container textarea {
-  color: #ffffff !important;
-  background: #111827 !important;
-  caret-color: #8b5cf6 !important;
-}
-.ProseMirror * {
-  color: white !important;
-}
-/* Search inputs */
-input[type="text"] {
-  color: #000 !important;
-  caret-color: #7c3aed;
-}
-
-input[type="text"]::placeholder {
-  color: #64748b !important;
-}
-/* Toast UI Editor */
-
-.toastui-editor-defaultUI {
-  background: #ffffff !important;
-}
-
-.toastui-editor-main {
-  background: #ffffff !important;
-}
-
-.toastui-editor-contents {
-  color: #111827 !important;
-  font-size: 16px !important;
-  line-height: 1.8;
-}
-
-.toastui-editor-contents pre {
-  background: #1e293b !important;
-  color: #f8fafc !important;
-  padding: 16px;
-  border-radius: 8px;
-}
-
-.toastui-editor-contents code {
-  color: #f97316 !important;
-}
-
-.toastui-editor-md-container,
-.toastui-editor-ww-container {
-  background: white !important;
-  color: black !important;
-}
-.toastui-editor-contents pre {
-  background: #1e293b !important;
-  color: #ffffff !important;
-  padding: 16px;
-  border-radius: 8px;
-  overflow-x: auto;
-}
-
-.toastui-editor-contents code {
-  color: #ffffff !important;
-}
-
-.toastui-editor-contents pre code {
-  color: #ffffff !important;
-}
+/* Toast UI editor follows the selected site theme and keeps generated text readable. */
+.toastui-editor-defaultUI { border: none !important; }
+.toastui-editor-mode-switch { display: none !important; }
+.toastui-editor-defaultUI, .toastui-editor-md-container, .toastui-editor-ww-container, .toastui-editor-main { background: #fff !important; }
+.toastui-editor-toolbar { background: #f1f5f9 !important; }
+.toastui-editor-contents, .toastui-editor-contents p, .toastui-editor-contents span, .toastui-editor-contents div,
+.ProseMirror, .ProseMirror p, .ProseMirror div { color: #0f172a !important; }
+.toastui-editor-contents { font-size: 16px !important; line-height: 1.8 !important; }
+.toastui-editor-contents pre { background: #1e293b !important; color: #f8fafc !important; padding: 16px; border-radius: 8px; overflow-x: auto; }
+.toastui-editor-contents pre code { color: #f8fafc !important; }
+.toastui-editor-contents code { color: #c2410c !important; }
+.ProseMirror { background: #fff !important; caret-color: #7c3aed !important; }
+.ProseMirror p.is-empty::before { color: #64748b !important; }
+.toastui-editor-toolbar-icons { filter: none; }
+.dark .toastui-editor-defaultUI, .dark .toastui-editor-md-container, .dark .toastui-editor-ww-container, .dark .toastui-editor-main { background: #111827 !important; }
+.dark .toastui-editor-toolbar { background: #0f172a !important; border-bottom: 1px solid rgba(255,255,255,.08) !important; }
+.dark .toastui-editor-contents, .dark .toastui-editor-contents p, .dark .toastui-editor-contents span, .dark .toastui-editor-contents div,
+.dark .ProseMirror, .dark .ProseMirror p, .dark .ProseMirror div, .dark .ProseMirror * { color: #f8fafc !important; }
+.dark .ProseMirror { background: #111827 !important; caret-color: #a78bfa !important; }
+.dark .toastui-editor-contents code { color: #fdba74 !important; }
+.dark .toastui-editor-toolbar-icons { filter: invert(1); }
